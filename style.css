@@ -1,0 +1,727 @@
+/*
+Theme Name: Willy's Theme
+Theme URI: https://willyc40.sg-host.com
+Author: Willy
+Author URI: https://github.com/Willoid
+Description: A simple showcase theme for WordPress.
+Version: 1.0.0
+License: GNU General Public License v2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: willys-theme
+Tags: custom-menu, custom-logo, featured-images, footer-widgets, theme-options, translation-ready
+*/
+
+/* ==========================================================================
+   CSS Variables
+   ========================================================================== */
+:root {
+    --dt-primary: #2563eb;
+    --dt-primary-hover: #1d4ed8;
+    --dt-dark: #1f2937;
+    --dt-text: #374151;
+    --dt-text-light: #6b7280;
+    --dt-border: #e5e7eb;
+    --dt-bg: #f9fafb;
+    --dt-white: #ffffff;
+    --dt-max-width: 1200px;
+    --dt-content-width: 800px;
+    --dt-radius: 8px;
+    --dt-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    --dt-shadow-lg: 0 10px 40px rgba(0, 0, 0, 0.1);
+}
+
+/* ==========================================================================
+   Reset & Base
+   ========================================================================== */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--dt-text);
+    background-color: var(--dt-bg);
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: var(--dt-dark);
+    line-height: 1.3;
+    margin-top: 0;
+}
+
+h1 { font-size: 2.5rem; }
+h2 { font-size: 2rem; }
+h3 { font-size: 1.5rem; }
+h4 { font-size: 1.25rem; }
+
+a {
+    color: var(--dt-primary);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+a:hover {
+    color: var(--dt-primary-hover);
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* ==========================================================================
+   Layout
+   ========================================================================== */
+.site-container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.container {
+    width: 100%;
+    max-width: var(--dt-max-width);
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.content-area {
+    flex: 1;
+    padding: 60px 0;
+}
+
+.content-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 40px;
+    align-items: start;
+}
+
+.content-wrapper.no-sidebar {
+    grid-template-columns: 1fr;
+    max-width: var(--dt-content-width);
+    margin: 0 auto;
+}
+
+@media (max-width: 900px) {
+    .content-wrapper {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==========================================================================
+   Header
+   ========================================================================== */
+.site-header {
+    background: var(--dt-white);
+    border-bottom: 1px solid var(--dt-border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 0;
+}
+
+.site-branding {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.custom-logo {
+    max-height: 50px;
+    width: auto;
+}
+
+.site-title {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.site-title a {
+    color: var(--dt-dark);
+}
+
+.site-title a:hover {
+    color: var(--dt-primary);
+}
+
+.site-description {
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--dt-text-light);
+}
+
+/* Navigation */
+.main-navigation ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 30px;
+}
+
+.main-navigation a {
+    color: var(--dt-text);
+    font-weight: 500;
+    padding: 10px 0;
+    display: block;
+    position: relative;
+}
+
+.main-navigation a:hover,
+.main-navigation .current-menu-item a {
+    color: var(--dt-primary);
+}
+
+.main-navigation a::after {
+    content: '';
+    position: absolute;
+    bottom: 5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--dt-primary);
+    transition: width 0.2s ease;
+}
+
+.main-navigation a:hover::after,
+.main-navigation .current-menu-item a::after {
+    width: 100%;
+}
+
+/* Mobile Menu Toggle */
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    padding: 10px;
+    cursor: pointer;
+}
+
+.menu-toggle span {
+    display: block;
+    width: 25px;
+    height: 3px;
+    background: var(--dt-dark);
+    margin: 5px 0;
+    transition: all 0.3s ease;
+}
+
+@media (max-width: 768px) {
+    .menu-toggle {
+        display: block;
+    }
+
+    .main-navigation {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--dt-white);
+        border-bottom: 1px solid var(--dt-border);
+        display: none;
+    }
+
+    .main-navigation.toggled {
+        display: block;
+    }
+
+    .main-navigation ul {
+        flex-direction: column;
+        gap: 0;
+        padding: 10px 20px;
+    }
+
+    .main-navigation a {
+        padding: 12px 0;
+        border-bottom: 1px solid var(--dt-border);
+    }
+}
+
+/* ==========================================================================
+   Posts & Content
+   ========================================================================== */
+.post,
+.page-content {
+    background: var(--dt-white);
+    border-radius: var(--dt-radius);
+    box-shadow: var(--dt-shadow);
+    overflow: hidden;
+    margin-bottom: 30px;
+}
+
+.post-thumbnail {
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+}
+
+.post-thumbnail img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.post:hover .post-thumbnail img {
+    transform: scale(1.03);
+}
+
+.post-content {
+    padding: 30px;
+}
+
+.entry-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    font-size: 0.875rem;
+    color: var(--dt-text-light);
+    margin-bottom: 15px;
+}
+
+.entry-meta a {
+    color: var(--dt-text-light);
+}
+
+.entry-meta a:hover {
+    color: var(--dt-primary);
+}
+
+.entry-title {
+    margin-bottom: 15px;
+}
+
+.entry-title a {
+    color: var(--dt-dark);
+}
+
+.entry-title a:hover {
+    color: var(--dt-primary);
+}
+
+.entry-content {
+    color: var(--dt-text);
+}
+
+.entry-content p:last-child {
+    margin-bottom: 0;
+}
+
+.read-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 20px;
+    font-weight: 600;
+}
+
+.read-more:hover {
+    gap: 10px;
+}
+
+/* Single Post */
+.single .post {
+    margin-bottom: 0;
+}
+
+.single .entry-content {
+    font-size: 1.1rem;
+}
+
+.post-navigation {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 40px;
+}
+
+.post-navigation a {
+    display: block;
+    padding: 20px;
+    background: var(--dt-white);
+    border-radius: var(--dt-radius);
+    box-shadow: var(--dt-shadow);
+}
+
+.post-navigation .nav-previous {
+    text-align: left;
+}
+
+.post-navigation .nav-next {
+    text-align: right;
+}
+
+.post-navigation .nav-label {
+    font-size: 0.875rem;
+    color: var(--dt-text-light);
+    margin-bottom: 5px;
+}
+
+.post-navigation .nav-title {
+    font-weight: 600;
+    color: var(--dt-dark);
+}
+
+/* ==========================================================================
+   Sidebar & Widgets
+   ========================================================================== */
+.sidebar {
+    position: sticky;
+    top: 100px;
+}
+
+.widget {
+    background: var(--dt-white);
+    border-radius: var(--dt-radius);
+    box-shadow: var(--dt-shadow);
+    padding: 25px;
+    margin-bottom: 25px;
+}
+
+.widget-title {
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--dt-primary);
+}
+
+.widget ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.widget li {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--dt-border);
+}
+
+.widget li:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.widget a {
+    color: var(--dt-text);
+}
+
+.widget a:hover {
+    color: var(--dt-primary);
+}
+
+/* Search Widget */
+.search-form {
+    display: flex;
+}
+
+.search-form .search-field {
+    flex: 1;
+    padding: 12px 15px;
+    border: 1px solid var(--dt-border);
+    border-radius: var(--dt-radius) 0 0 var(--dt-radius);
+    font-size: 1rem;
+}
+
+.search-form .search-field:focus {
+    outline: none;
+    border-color: var(--dt-primary);
+}
+
+.search-form .search-submit {
+    padding: 12px 20px;
+    background: var(--dt-primary);
+    color: var(--dt-white);
+    border: none;
+    border-radius: 0 var(--dt-radius) var(--dt-radius) 0;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.search-form .search-submit:hover {
+    background: var(--dt-primary-hover);
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+.site-footer {
+    background: var(--dt-dark);
+    color: rgba(255, 255, 255, 0.7);
+    padding: 60px 0 30px;
+    margin-top: auto;
+}
+
+.footer-widgets {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+@media (max-width: 768px) {
+    .footer-widgets {
+        grid-template-columns: 1fr;
+    }
+}
+
+.footer-widgets .widget {
+    background: transparent;
+    box-shadow: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-widgets .widget-title {
+    color: var(--dt-white);
+    border-bottom-color: rgba(255, 255, 255, 0.2);
+}
+
+.footer-widgets .widget a {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.footer-widgets .widget a:hover {
+    color: var(--dt-white);
+}
+
+.footer-widgets .widget li {
+    border-bottom-color: rgba(255, 255, 255, 0.1);
+}
+
+.site-info {
+    text-align: center;
+    padding-top: 30px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 0.875rem;
+}
+
+.site-info a {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.site-info a:hover {
+    color: var(--dt-white);
+}
+
+/* ==========================================================================
+   Pagination
+   ========================================================================== */
+.pagination {
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+    margin-top: 40px;
+}
+
+.pagination .page-numbers {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 45px;
+    height: 45px;
+    padding: 0 15px;
+    background: var(--dt-white);
+    border-radius: var(--dt-radius);
+    box-shadow: var(--dt-shadow);
+    color: var(--dt-text);
+    font-weight: 500;
+}
+
+.pagination .page-numbers:hover,
+.pagination .page-numbers.current {
+    background: var(--dt-primary);
+    color: var(--dt-white);
+}
+
+/* ==========================================================================
+   Comments
+   ========================================================================== */
+.comments-area {
+    background: var(--dt-white);
+    border-radius: var(--dt-radius);
+    box-shadow: var(--dt-shadow);
+    padding: 30px;
+    margin-top: 30px;
+}
+
+.comments-title {
+    margin-bottom: 30px;
+}
+
+.comment-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.comment {
+    padding: 20px 0;
+    border-bottom: 1px solid var(--dt-border);
+}
+
+.comment:last-child {
+    border-bottom: none;
+}
+
+.comment-meta {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 10px;
+}
+
+.comment-author img {
+    border-radius: 50%;
+}
+
+.comment-author .fn {
+    font-weight: 600;
+    color: var(--dt-dark);
+}
+
+.comment-metadata {
+    font-size: 0.875rem;
+    color: var(--dt-text-light);
+}
+
+.reply a {
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+/* Comment Form */
+.comment-respond {
+    margin-top: 30px;
+}
+
+.comment-form label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+.comment-form input[type="text"],
+.comment-form input[type="email"],
+.comment-form input[type="url"],
+.comment-form textarea {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid var(--dt-border);
+    border-radius: var(--dt-radius);
+    font-size: 1rem;
+    margin-bottom: 15px;
+}
+
+.comment-form input:focus,
+.comment-form textarea:focus {
+    outline: none;
+    border-color: var(--dt-primary);
+}
+
+.comment-form .submit {
+    padding: 14px 30px;
+    background: var(--dt-primary);
+    color: var(--dt-white);
+    border: none;
+    border-radius: var(--dt-radius);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.comment-form .submit:hover {
+    background: var(--dt-primary-hover);
+}
+
+/* ==========================================================================
+   404 Page
+   ========================================================================== */
+.error-404 {
+    text-align: center;
+    padding: 80px 20px;
+    background: var(--dt-white);
+    border-radius: var(--dt-radius);
+    box-shadow: var(--dt-shadow);
+}
+
+.error-404 h1 {
+    font-size: 6rem;
+    color: var(--dt-primary);
+    margin-bottom: 0;
+}
+
+.error-404 p {
+    font-size: 1.25rem;
+    color: var(--dt-text-light);
+    margin-bottom: 30px;
+}
+
+.error-404 .search-form {
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+/* ==========================================================================
+   Utilities
+   ========================================================================== */
+.screen-reader-text {
+    clip: rect(1px, 1px, 1px, 1px);
+    position: absolute !important;
+    height: 1px;
+    width: 1px;
+    overflow: hidden;
+}
+
+.alignleft {
+    float: left;
+    margin: 0 20px 20px 0;
+}
+
+.alignright {
+    float: right;
+    margin: 0 0 20px 20px;
+}
+
+.aligncenter {
+    display: block;
+    margin: 20px auto;
+}
+
+/* WordPress Generated Classes */
+.wp-caption {
+    max-width: 100%;
+}
+
+.wp-caption-text {
+    font-size: 0.875rem;
+    color: var(--dt-text-light);
+    text-align: center;
+    padding: 10px 0;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.gallery-item {
+    margin: 0;
+}
